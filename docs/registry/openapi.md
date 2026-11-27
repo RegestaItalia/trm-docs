@@ -792,7 +792,7 @@ What the deletion transport deletes: object entries (CTS comments, language entr
 | artifact | binary | Package artifact. | Yes |
 | readme | binary | Optional Markdown or plain-text README. | No |
 | changelog | binary | Optional Markdown or plain-text changelog for this release. | No |
-| retainedCustomizing | string | JSON-encoded array of up to 100 unique CUST TRKORRs from the immediately preceding published release to retain by reference. | No |
+| retainedCustomizing | string | JSON-encoded array of up to 100 unique CUST TRKORRs to retain by reference. Each must be a customizing transport of the release the package's `latest` distribution tag points to, which may differ from the semver predecessor (for example when publishing a prerelease after another prerelease, or a backport). | No |
 
 #### Publish Schema
 
