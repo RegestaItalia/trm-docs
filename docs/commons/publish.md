@@ -78,8 +78,8 @@ and the changelog are written anew.
 3. **Locks.** TRM [locks](action_locks.md) the package name, the ABAP package and its objects, so
    another publish or install can't change them at the same time.
 4. **Transports.** TRM creates and releases the [publish transports](transports.md#when-you-publish).
-5. **Upload.** The transports, the manifest, and the abapGit-serialized source code (when abapGit is
-   installed) are bundled into the [artifact](artifact.md) and uploaded.
+5. **Upload.** The transports and the manifest are bundled into the [artifact](artifact.md) and
+   uploaded.
 6. **Record.** TRM records the published package on the system, so `trm list` shows it and the next
    publish can reuse its data. If only this step fails, the release is published anyway: TRM tells
    you to install that version to bring the system back in sync.

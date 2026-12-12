@@ -54,8 +54,7 @@ open-source project funded and maintained by Regesta S.p.A. and Clarex S.r.l.
 A `.trm` file is a portable package artifact. It contains a manifest and the
 transports produced for the release. Depending on the package, those transports
 can contain package definitions, workbench objects, translations, and customizing
-data. It can also include serialized source when abapGit is available in the
-publishing system.
+data. It doesn't contain ABAP source code.
 
 See [TRM artifact](commons/artifact.md) for the format and transport types.
 
@@ -94,9 +93,8 @@ delivery across the SAP landscape.
 
 ### Can a TRM package include abapGit source code?
 
-Yes. When the abapGit developer version is installed in the source SAP system,
-TRM includes the serialized abapGit source code in the package alongside its
-transports.
+No. A TRM package delivers objects only through its transports. To share the
+source, link the package to its Git repository.
 
 ### Can a TRM package link to its Git repository?
 
@@ -105,8 +103,9 @@ consumers to find the corresponding source code and development history.
 
 ### Does TRM respect objects ignored by abapGit?
 
-Yes. When packaging abapGit source code, TRM excludes objects listed in the
-`<IGNORED>` section of `.abapgit.xml`.
+Yes. When abapGit is installed in the publishing system, TRM excludes from the
+release the objects listed in the `<IGNORED>` section of the package's
+`.abapgit.xml`.
 
 ### Can TRM install into a custom SAP package name?
 

@@ -1,6 +1,6 @@
 ---
 title: The .trm ABAP package artifact format
-description: Understand the portable .trm artifact, including its manifest, workbench, customizing, translation, deletion, and source content.
+description: Understand the portable .trm artifact, including its manifest, transport index, and workbench, customizing, translation, and deletion transports.
 ---
 
 # TRM Artifact
@@ -9,21 +9,23 @@ A **TRM artifact** is a file with the `.trm` extension. It is an archive that pa
 
 ## Structure
 
-A typical TRM artifact has the following directory layout:
+A TRM artifact contains only these files:
 
 ```
-├── src
-│   ├── .abapgit.xml
 ├── dist
 │   ├── TRMK100001
-│   │   ├── K100001.TRM
-│   │   ├── R100001.TRM
 │   ├── TRMK100002
-│   │   ├── K100002.TRM
-│   │   ├── R100002.TRM
 ├── manifest.json
 ├── sap_entries.json
+├── transport_index.json
 ```
+
+- `dist/`: one file per transport, named after the transport request. Each one is an archive with the transport's cofile (`K…`), data file (`R…`) and its object list.
+- `manifest.json`: the package [manifest](manifest.md).
+- `sap_entries.json`: the [SAP entries](sap_entries.md) the package needs. Present only when there are any.
+- `transport_index.json`: the transports in the artifact, with their type and description.
+
+The artifact doesn't contain ABAP source code: objects are delivered only through the transports.
 
 # Transport Types
 
@@ -54,10 +56,6 @@ Each transport in a TRM artifact is categorized by type, guiding its publish and
 - **Purpose**: Used to transport table data.
 
 If you want to publish a TRM package with customizing transports, make sure to read the [customizing guidelines](customizing_guidelines.md) first.
-
-# Source code
-
-When abapGit is available in the publisher system, it serializes the package's source code, which is then bundled inside the artifact.
 
 # Manifest and SAP Entries
 
