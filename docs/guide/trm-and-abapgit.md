@@ -11,7 +11,7 @@ TRM and abapGit solve different parts of the ABAP software lifecycle and can be 
 
 | Need | abapGit | TRM |
 | --- | --- | --- |
-| Work with ABAP source in Git | Primary purpose | Can include repository metadata and serialized source in an artifact |
+| Work with ABAP source in Git | Primary purpose | Not its purpose; the manifest can link the Git repository |
 | Review source history and branches | Yes, through Git | Not its purpose |
 | Produce a versioned delivery artifact | Repository archives/source are available | Produces a `.trm` artifact containing manifest and CTS transports |
 | Resolve compatible package dependencies | Not by itself | Resolves versioned TRM dependencies and checks SAP prerequisites |
