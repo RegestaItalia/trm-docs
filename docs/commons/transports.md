@@ -83,8 +83,16 @@ Before changing anything, TRM copies what it is about to overwrite or delete:
 - on any install, the objects of the release that already exist on the system and would be
   overwritten.
 
-Objects in temporary (`$`) packages can't be backed up: TRM warns, and a rollback can't restore
-them.
+The backup of an update is a copy of the whole installed release, not only of what gets deleted:
+the [deletion transports](#deletion-transports) are worked out from it.
+
+Objects in temporary (`$`) packages can't be exported as they are:
+
+- If the installed release is in temporary packages, TRM moves its objects into transportable
+  packages created for the backup. A rollback moves them back. If those packages can't be
+  created, the objects stay where they are: they are neither backed up nor deleted, and TRM warns.
+- If an object the install would overwrite is in a temporary package, it isn't backed up: TRM
+  warns, and a rollback keeps the imported version.
 
 Backups are released and stay in this system's import queue, **without being imported**. If the
 install fails, TRM imports them to bring the system back to how it was. They remain in the queue
