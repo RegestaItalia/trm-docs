@@ -51,8 +51,9 @@ so they move on to quality and production with the rest of the package.
 
 ## Customizing across releases
 
-When you publish a new release to a registry, the customizing transports of the latest release
-(the one tagged `latest`) are **carried over** automatically. You don't need to add them again; the
+When you publish a new release to a registry, the customizing transports of the
+[previous release](publish.md#what-trm-reuses-from-the-previous-release) (the one installed on the
+system, otherwise the one tagged `latest`) are **carried over** automatically. You don't need to add them again; the
 new release ships them alongside any new request you add. `trm pack` doesn't carry anything over.
 
 - A carried-over transport is shipped exactly as it was first published, with its description. It

@@ -66,7 +66,8 @@ the first change, TRM [rolls back](#if-something-fails).
 13. **Landscape transport.** TRM collects everything it installed in a new transport request. See
     [Moving the package through the landscape](#moving-the-package-through-the-landscape).
 14. **Post activities.** TRM runs the [post activities](post_activities.md) of the release, unless
-    you pass `--skip-post-activities`.
+    you pass `--skip-post-activities`. A failed one doesn't fail the install: the summary lists it, so
+    you can complete it by hand.
 15. **Record.** TRM records the installed release on the system: `trm list` shows it.
 16. **Release.** TRM releases the landscape transport.
 

@@ -51,13 +51,17 @@ When you run `trm publish` interactively, TRM guides you through the release:
 
 ## What TRM reuses from the previous release
 
-From the second release onwards, TRM starts from the manifest of the latest release, so you
-don't have to type the same values again (`--no-keep-manifest` starts from scratch):
+From the second release onwards, TRM starts from the manifest of the previous release, so you
+don't have to type the same values again (`--no-keep-manifest` starts from scratch).
+
+The previous release is the one **installed on the system** you publish from, prereleases included. TRM
+uses the release tagged `latest` instead when the package isn't installed from that registry, or, with a
+warning, when the installed version isn't available on the registry.
 
 - Description, license, website, Git repository and engines are copied; values you pass replace
   them. Authors and keywords you pass are added to the copied ones.
 - Post activities are copied too. If you pass post activities, they replace the whole list of the
-  latest release: pass every post activity the new release needs. The same class can appear more
+  previous release: pass every post activity the new release needs. The same class can appear more
   than once, with different parameters. Post activities whose class doesn't exist on the system are dropped.
 - Customizing transports are carried over, see
   [Customizing across releases](customizing_guidelines.md#customizing-across-releases).
@@ -119,7 +123,7 @@ Everything else is optional:
 | To | Option |
 | --- | --- |
 | Add customizing requests | `--cust <requests>` |
-| Stop carrying over customizing transports of the latest release | `--drop-cust <transports>`, or `--drop-cust all` |
+| Stop carrying over customizing transports of the previous release | `--drop-cust <transports>`, or `--drop-cust all` |
 | Publish without translations or customizing | `--no-lang-tr`, `--no-cust-tr` |
 | Skip automatic dependency detection | `--no-auto-deps` |
 | Set manifest values | `--description`, `--authors`, `--keywords`, `--license`, `--website`, `--git`, `--backwards-compatible`, `--dependencies`, `--sap-entries`, `--engines`, `--post-activities` |

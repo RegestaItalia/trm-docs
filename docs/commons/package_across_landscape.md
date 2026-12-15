@@ -72,8 +72,10 @@ installations instead of promoting the tested transport.
 
 Only the install on the first system downloads from the registry, checks dependencies and
 requirements, asks questions and runs [post activities](post_activities.md). Importing the landscape
-transport doesn't run post activities: if one must run on each downstream system or client, include
-that step in the deployment procedure of that environment.
+transport doesn't run post activities. A post activity can record its changes in the landscape transport
+through the [`&LANDSCAPE_TRANSPORT&` placeholder](post_activities.md#the-landscape_transport-placeholder);
+if one must run on each downstream system or client instead, include that step in the deployment
+procedure of that environment.
 
 TRM records installed packages only on the system where `trm install` ran, so `trm list` on a
 downstream system doesn't prove that the import completed. Use the STMS import history and the usual
