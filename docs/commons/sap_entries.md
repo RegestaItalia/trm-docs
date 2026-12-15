@@ -44,6 +44,21 @@ or even more precisely:
 
 Before installing a TRM package, the system will verify whether the SAP entries declared in `sap_entries.json` exist in the target system. If any are missing, the installation may be aborted to prevent unstable or broken behavior.
 
+### RAP types from newer releases
+
+When a package that uses RAP is published on a newer release (for example SAP_BASIS 816), the automatic dependency detection records these RAP types:
+
+```json
+{
+  "TADIR": [
+    { "PGMID": "R3TR", "OBJECT": "DRTY", "OBJ_NAME": "ABP_BEHV_AUTH" },
+    { "PGMID": "R3TR", "OBJECT": "DRTY", "OBJ_NAME": "ABP_BEHV_OP_CTRL" }
+  ]
+}
+```
+
+Older releases (for example SAP_BASIS 758) don't have them: there, the same values are typed by the interface `IF_ABAP_BEHV`. So when one of these two entries is missing but the target system has `IF_ABAP_BEHV`, the check counts it as found and shows its status as `OK (IF_ABAP_BEHV)`. Without `IF_ABAP_BEHV`, or for any other `DRTY` object (such as a CDS simple type), a missing entry still blocks the installation.
+
 > ⚠️ **Note**: This verification can be skipped by the user, but doing so **may result in inconsistencies or runtime errors**.
 
 > For best results, always declare critical SAP dependencies explicitly in `sap_entries.json`.
