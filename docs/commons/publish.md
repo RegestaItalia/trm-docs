@@ -47,6 +47,7 @@ When you run `trm publish` interactively, TRM guides you through the release:
 | Dependencies | Other TRM packages your objects use. TRM finds most of them automatically, see [Dependencies](dependencies.md). |
 | Customizing transports | Customizing requests to ship with the release. See [Customizing guidelines](customizing_guidelines.md). |
 | Manifest values | Description, authors, license, website, Git repository, [engines](engines.md), [post activities](post_activities.md), and more. See [Manifest](manifest.md). |
+| License files | The `LICENSE` and `NOTICE` texts to ship in the artifact. Asked only when the package has a license. See [License files](#license-files). |
 | Readme and changelog | Markdown text shown on the registry page of the release. |
 
 ## What TRM reuses from the previous release
@@ -63,11 +64,30 @@ warning, when the installed version isn't available on the registry.
 - Post activities are copied too. If you pass post activities, they replace the whole list of the
   previous release: pass every post activity the new release needs. The same class can appear more
   than once, with different parameters. Post activities whose class doesn't exist on the system are dropped.
+- [License files](#license-files) are carried over if the license is the same.
 - Customizing transports are carried over, see
   [Customizing across releases](customizing_guidelines.md#customizing-across-releases).
 
 Dependencies and SAP entries aren't copied: they are detected again on every publish. The readme
 and the changelog are written anew.
+
+## License files
+
+A release can ship the text of its license in a `LICENSE` file, and attribution notices or third-party
+licenses in a `NOTICE` file (see [LICENSE and NOTICE](artifact.md#license-and-notice)). To redistribute a
+project published under MIT, for example, pass the `LICENSE` file of the original project:
+
+```bash
+trm publish <package name> --license MIT --license-file ./LICENSE
+```
+
+- Interactively, TRM asks for each file you don't pass when the package has a license. Paste the original
+  text unchanged.
+- Later releases carry over the files of the previous release, as long as the license stays the same. Pass
+  a file to replace it, or clear its text in the editor to drop it. `--no-keep-manifest` doesn't carry them over.
+- If the license changes, the files aren't carried over: pass the new ones.
+- If the files of the previous release can't be read, the publish stops.
+- `trm pack` accepts the same options, but doesn't carry anything over.
 
 ## What happens during a publish
 
@@ -82,7 +102,7 @@ and the changelog are written anew.
 3. **Locks.** TRM [locks](action_locks.md) the package name, the ABAP package and its objects, so
    another publish or install can't change them at the same time.
 4. **Transports.** TRM creates and releases the [publish transports](transports.md#when-you-publish).
-5. **Upload.** The transports and the manifest are bundled into the [artifact](artifact.md) and
+5. **Upload.** The transports, the manifest and the license files are bundled into the [artifact](artifact.md) and
    uploaded.
 6. **Record.** TRM records the published package on the system, so `trm list` shows it and the next
    publish can reuse its data. If only this step fails, the release is published anyway: TRM tells
@@ -127,9 +147,10 @@ Everything else is optional:
 | Publish without translations or customizing | `--no-lang-tr`, `--no-cust-tr` |
 | Skip automatic dependency detection | `--no-auto-deps` |
 | Set manifest values | `--description`, `--authors`, `--keywords`, `--license`, `--website`, `--git`, `--backwards-compatible`, `--dependencies`, `--sap-entries`, `--engines`, `--post-activities` |
+| Ship the license text and the notices | `--license-file <path>`, `--notice-file <path>` |
 | Set the readme and changelog | `--readme`, `--changelog` |
 
 Options that take JSON or Markdown also accept a file path. Invalid JSON stops the command with an
-error.
+error. `--license-file` and `--notice-file` accept only the path of a text file.
 
 See [GitHub Actions](github_actions.md) for a complete pipeline example.
