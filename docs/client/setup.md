@@ -61,18 +61,6 @@ See [Connect through SAP BTP](btp_destination.md) for the one-time BTP setup and
 
 ## Connect to SAP via RFC
 
-### Using SAP RFC SDK
-
-> ⚠️ **Note**: The `node-rfc` library is deprecated. It still works, but RFC connection support is moving to `open-rfc` (See below).
-
-To connect to an SAP system through RFC, install the prerequisites for [node-rfc](https://github.com/SAP-archive/node-rfc), then run:
-
-```bash
-npm install -g node-rfc
-```
-
-RFC should now be available as an option when trying to connect to a system.
-
 ### Using open-rfc
 
 > ⚠️ **Note**: The `open-rfc` connection is experimental. You can try it, but it is not recommended for production use.
@@ -84,3 +72,15 @@ npm install -g trm-plugin-open-rfc-dest
 ```
 
 OpenRFC should now be available as an option when trying to connect to a system.
+
+### Using SAP RFC SDK
+
+> ⚠️ **Note**: The `node-rfc` library is deprecated. It still works, but RFC connection support is moving to `open-rfc` (See below).
+
+To connect to an SAP system through RFC, install the prerequisites for [node-rfc](https://github.com/SAP-archive/node-rfc), then run:
+
+```bash
+npm install -g node-rfc
+```
+
+RFC should now be available as an option when trying to connect to a system.
