@@ -75,7 +75,7 @@ OpenRFC should now be available as an option when trying to connect to a system.
 
 ### Using SAP RFC SDK
 
-> ⚠️ **Note**: The `node-rfc` library is deprecated. It still works, but RFC connection support is moving to `open-rfc` (See below).
+> ⚠️ **Note**: The `node-rfc` library is deprecated. It still works, but RFC connection support is moving to `open-rfc`.
 
 To connect to an SAP system through RFC, install the prerequisites for [node-rfc](https://github.com/SAP-archive/node-rfc), then run:
 
