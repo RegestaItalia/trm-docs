@@ -79,11 +79,19 @@ jobs:
           git commit -m "docs: sync setup instructions"
           git push --force-with-lease origin HEAD:main
 
-  # Separate job: a failed push to trm-core doesn't stop trm-server and trm-rest
+  # Separate job: a failed push to a client repository doesn't stop trm-server and trm-rest
   sync-client:
-    name: Sync client setup documentation
+    name: Sync client setup documentation (${{ matrix.repository }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repository: trm-core
+            ssh-key-secret: TRM_CORE_SYNC_SSH_KEY
+          - repository: trm-client
+            ssh-key-secret: TRM_CLIENT_SYNC_SSH_KEY
 
     steps:
       - name: Check out documentation
@@ -92,26 +100,26 @@ jobs:
           path: trm-docs
           persist-credentials: false
 
-      - name: Check out trm-core
+      - name: Check out ${{ matrix.repository }}
         uses: actions/checkout@v7
         with:
-          repository: RegestaItalia/trm-core
+          repository: RegestaItalia/${{ matrix.repository }}
           ref: main
-          ssh-key: ${{ secrets.TRM_CORE_SYNC_SSH_KEY }}
-          path: trm-core
+          ssh-key: ${{ secrets[matrix.ssh-key-secret] }}
+          path: ${{ matrix.repository }}
           fetch-depth: 0
 
       - name: Update marked README section
         run: |
           python3 trm-docs/scripts/sync_setup_readme.py \
             trm-docs/docs/client/setup.md \
-            trm-core/README.md
+            ${{ matrix.repository }}/README.md
 
-      - name: Commit and push trm-core
-        working-directory: trm-core
+      - name: Commit and push ${{ matrix.repository }}
+        working-directory: ${{ matrix.repository }}
         run: |
           if git diff --quiet -- README.md; then
-            echo "trm-core README is already current."
+            echo "${{ matrix.repository }} README is already current."
             exit 0
           fi
 

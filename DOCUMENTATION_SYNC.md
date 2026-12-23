@@ -9,7 +9,7 @@ generates the corresponding files in the consuming repository.
 | Direction | Source of truth | Destination | Content |
 | --- | --- | --- | --- |
 | Export | `RegestaItalia/trm-docs` | `RegestaItalia/trm-server` and `RegestaItalia/trm-rest` | SAP setup instructions (`SETUP.MD` marked section) |
-| Export | `RegestaItalia/trm-docs` | `RegestaItalia/trm-core` | Client setup instructions (`SETUP.MD` marked section) |
+| Export | `RegestaItalia/trm-docs` | `RegestaItalia/trm-core` and `RegestaItalia/trm-client` | Client setup instructions (`SETUP.MD` marked section) |
 | Import | `RegestaItalia/trm-plugin-btp-dest` | `RegestaItalia/trm-docs` | BTP destination guide (`BTP.MD` marked section) and local images |
 | Import | - | `RegestaItalia/trm-docs` | Registry OpenAPI Markdown and YAML |
 | Import |- | `RegestaItalia/trm-docs` | The **Supported object types** section and its coverage chart |
@@ -54,26 +54,30 @@ python3 scripts/sync_setup_readme.py \
   ../trm-rest/README.md
 ```
 
-### trm-core client setup
+### Client setup in trm-core and trm-client
 
 The source of truth is [`docs/client/setup.md`](docs/client/setup.md). The block
 between the same `SETUP.MD` markers replaces the one in:
 
 - `RegestaItalia/trm-core` → `README.md`
+- `RegestaItalia/trm-client` → `README.md`
 
 It describes how to install `trm-client` and connect it to an SAP system. It is
-exported by the same script and workflow, in a separate job. Besides image
-paths, relative links to other documentation pages are converted to
-`https://docs.trmregistry.com/` URLs.
+exported by the same script and workflow, in a separate job for each repository.
+Besides image paths, relative links to other documentation pages are converted
+to `https://docs.trmregistry.com/` URLs.
 
-The `main` branch of `trm-core` is protected: the push works because the deploy
-key (secret `TRM_CORE_SYNC_SSH_KEY`) can bypass the protection, as long as it
-isn't enforced for administrators.
+The `main` branch of both repositories is protected: the push works because the
+deploy keys (secrets `TRM_CORE_SYNC_SSH_KEY` and `TRM_CLIENT_SYNC_SSH_KEY`) can
+bypass the protection, as long as it isn't enforced for administrators.
 
 To test the export locally with sibling checkouts:
 
 ```sh
-python3 scripts/sync_setup_readme.py docs/client/setup.md ../trm-core/README.md
+python3 scripts/sync_setup_readme.py \
+  docs/client/setup.md \
+  ../trm-core/README.md \
+  ../trm-client/README.md
 ```
 
 ## Imported documentation
