@@ -97,6 +97,10 @@ Where TRM differs:
 
 # Architecture Overview
 
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="TRM architecture: the TRM Client connects to a registry (trmregistry.com or custom) over HTTPS and to trm-server on the SAP system through RFC, REST (trm-rest) or a custom plugin">
+</p>
+
 - [**Server**](https://github.com/RegestaItalia/trm-server): Collection of APIs installed on source and destination systems
 - [**Client**](https://github.com/RegestaItalia/trm-client): Command-line interface that talks with SAP instances
 - [**Registry**](https://trmregistry.com/): Cloud registry where package releases are safely stored for end users to install
