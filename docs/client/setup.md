@@ -9,9 +9,8 @@ description: Install the TRM command-line client and configure connections to SA
 
 It acts as the CLI bridge between the **user** and **TRM server**.
 
----
-
-# Install via npm
+<!-- START OF SETUP.MD -->
+## Install via npm
 
 After installing [Node.js and npm](https://nodejs.org/en/download), install [trm-client](https://www.npmjs.com/package/trm-client) from npm:
 
@@ -84,3 +83,4 @@ npm install -g node-rfc
 ```
 
 RFC should now be available as an option when trying to connect to a system.
+<!-- END OF SETUP.MD -->
