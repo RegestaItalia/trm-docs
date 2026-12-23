@@ -44,6 +44,18 @@ If you do not know the address or port:
 </p>
 </details>
 
+### Long-running requests and the ICM timeout
+
+Every TRM call over REST is an HTTP request that passes through the ICM of the SAP system, and the ICM ends a request whose processing takes longer than the processing timeout of its HTTP/HTTPS port: option `PROCTIMEOUT` of profile parameter `icm/server_port_<n>`, or `TIMEOUT` when `PROCTIMEOUT` isn't set. The default depends on the release and on the profile, and is often 60 seconds.
+
+Some TRM operations can run longer than that on a large package or a slow system: releasing (exporting) a transport, importing, running post activities. When the ICM ends such a request, the TRM client gets an ICM timeout error, while the operation may still go on in the SAP system. RFC connections don't go through the ICM and have no such limit.
+
+To check and raise the limit:
+
+1. Open transaction `SMICM`, then **Goto** > **Services**: column **Proc. Timeout** shows the processing timeout of each port.
+2. For the port TRM connects to (the one shown by transaction `/ATRM/REST`), raise `PROCTIMEOUT` in the instance profile (`RZ10`), for example `icm/server_port_0 = PROT=HTTPS,PORT=44300,TIMEOUT=60,PROCTIMEOUT=600`, keeping the port's other options as they are, then restart the ICM. A change made in `SMICM` (**Service** > **Change**) only lasts until the next restart.
+3. If the client reaches the system through SAP Web Dispatcher, a reverse proxy or a load balancer, raise its request timeout too: the shortest timeout on the way applies.
+
 ## Connect to SAP via BTP
 
 SAP BTP is the preferred connection method, especially in CI/CD environments, because traffic reaches the SAP system through SAP's secure connectivity channels.
