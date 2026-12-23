@@ -19,31 +19,9 @@ If your on-premise SAP system is already connected to SAP BTP through the **SAP 
 
 ## How it works
 
-```
- ┌─────────────────────────┐
- │ TRM Client              │  local machine / CI runner
- │ + trm-plugin-btp-dest   │
- └───────────┬─────────────┘
-             │ 1. Cloud Foundry login (API)
-             │ 2. SSH tunnel (cf ssh endpoint)
-             ▼
- ┌──────────────────────────────── SAP BTP (Cloud Foundry) ────┐
- │  ┌─────────────┐  3. REST calls    ┌──────────────────────┐ │
- │  │ trm-ssh app │ ────────────────▶ │ Connectivity service │ │
- │  └─────────────┘  via destination  └──────────┬───────────┘ │
- └───────────────────────────────────────────────┼─────────────┘
-                                                 │ secure tunnel
-                                                 ▼
- ┌──────────────────────────────── On-premise ─────────────────┐
- │  ┌──────────────────────┐  HTTP   ┌──────────────────────┐  │
- │  │ SAP Cloud Connector  │ ──────▶ │ SAP system           │  │
- │  └──────────────────────┘         │ trm-rest (REST API)  │  │
- │                                   │     │                │  │
- │                                   │     ▼                │  │
- │                                   │ trm-server           │  │
- │                                   └──────────────────────┘  │
- └─────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RegestaItalia/trm-plugin-btp-dest/master/docs/assets/how-it-works.svg" alt="The TRM Client with trm-plugin-btp-dest logs into Cloud Foundry, opens an SSH tunnel to the trm-ssh app on SAP BTP, and reaches trm-rest and trm-server on the on-premise SAP system through the Connectivity service and the SAP Cloud Connector">
+</p>
 
 1. The plugin logs into Cloud Foundry and looks for the **trm-ssh** app
 2. It opens an SSH tunnel to the app and forwards the Connectivity service proxy ports to the local machine
