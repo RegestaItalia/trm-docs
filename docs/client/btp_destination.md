@@ -62,7 +62,7 @@ as well as the authorizations required to create, release, and import transports
 This repository contains a build of **trm-ssh**, a simplified version of the app in
 [jowavp/sap-cf-proxy](https://github.com/jowavp/sap-cf-proxy).
 
-Download [trm-proxy_0.0.1.mtar](https://github.com/RegestaItalia/trm-plugin-btp-dest/blob/main/trm-ssh/mta_archives/trm-proxy_0.0.1.mtar),
+Download [trm-proxy_0.0.1.mtar](https://github.com/RegestaItalia/trm-plugin-btp-dest/blob/master/trm-ssh/mta_archives/trm-proxy_0.0.1.mtar),
 log in to the target Cloud Foundry space with the [cf CLI](https://docs.cloudfoundry.org/cf-cli/),
 and deploy it:
 
