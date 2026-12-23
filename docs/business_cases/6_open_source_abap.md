@@ -27,6 +27,13 @@ This improves the adoption journey:
 - source-repository and license metadata can be included in the manifest;
 - upgrades follow the same workflow as the initial installation.
 
+## Redistribute a project with its original license
+
+Permissive licenses such as MIT let anyone package an existing project, as long as the original copyright
+line and license text stay with every copy. A release can ship them in its `LICENSE` and `NOTICE` files, so
+they travel inside the artifact and are shown on the package page. See
+[License files](../commons/publish.md#license-files).
+
 ## Improve maintainability for contributors
 
 Clear package boundaries help contributors understand which components change

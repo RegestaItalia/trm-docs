@@ -46,6 +46,7 @@ Below are the properties defined in `manifest.json`:
 
 ### `license`
 - **Description**: License identifier (must be [OSI approved](https://opensource.org/licenses/)).
+- **More info**: This is only the name of the license. To ship its text, see [LICENSE and NOTICE](artifact.md#license-and-notice).
 
 ### `authors`
 - **Description**: List of authors.
