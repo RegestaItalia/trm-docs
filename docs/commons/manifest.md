@@ -94,4 +94,4 @@ Below are the properties defined in `manifest.json`:
 
 TRM embeds the `manifest.json` content inside transport request documentation (viewable in transaction `SE01`).
 
-For SAP transport documentation, the JSON is transformed into an **XML** format, making it visible directly within the transport logs after package installation.
+For SAP transport documentation, the JSON is transformed into an **XML** format, making it visible directly within the transport logs after package installation. Technical properties, such as `distFolder` and `prefix`, are only in `manifest.json`.
