@@ -142,6 +142,18 @@ Some rules apply:
   otherwise continues with a warning. If you rename the packages into another namespace that
   doesn't exist, add it in `SE03` first.
 
+### Packages that prefer to be temporary
+
+When the [manifest](manifest.md#prefertemporary) of a release has `preferTemporary` set to `true`,
+TRM proposes temporary names on the first install: `ZACME_TOOLS` becomes `$ACME_TOOLS`, and
+`/ACME/TOOLS` becomes `$TOOLS`. You can still type other names.
+
+Without prompts the temporary names are used, so no landscape transport is created. To install in
+transportable packages instead, pass `--keep-original` or `--package-replacements`.
+
+An update never moves the installed packages. The original names are proposed if two packages would
+get the same temporary name.
+
 ## Existing objects
 
 Before importing, TRM looks for objects of the release that already exist on the system:
@@ -218,7 +230,7 @@ Pass `--no-prompts` to install from a script or a pipeline. TRM then makes these
 | Downgrading a dependency | Stops, unless `--allow-downgrade` |
 | Existing objects | Stops, unless `--no-obj-check` |
 | Objects of the installed release moved to other ABAP packages | Stops, unless `--no-obj-check` |
-| ABAP package names | Kept as published, or as remembered from the previous install, unless `--package-replacements`. See also [Prefix packages](#prefix-packages) |
+| ABAP package names | Kept as published, or as remembered from the previous install, unless `--package-replacements`. Temporary on the first install if the release [prefers it](#packages-that-prefer-to-be-temporary). See also [Prefix packages](#prefix-packages) |
 | Transport layer, when several route to the target | System default if routed, otherwise stops (`-T, --transport-layer`) |
 | Landscape transport target | Required when the system has more than one target (`--landscape-tr-target`) |
 | Local changes on a reinstall of the same version | Stops |
