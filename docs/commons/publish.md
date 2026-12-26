@@ -71,6 +71,18 @@ warning, when the installed version isn't available on the registry.
 Dependencies and SAP entries aren't copied: they are detected again on every publish. The readme
 and the changelog are written anew.
 
+## What TRM reads from abapGit
+
+If abapGit is installed on the system you publish from and the ABAP package is linked to a
+repository, TRM reads its `.abapgit.xml`:
+
+- **Ignored files:** objects matching the `ignore` list are left out of the release.
+- **Folder logic:** it is recorded in the [`prefix`](manifest.md#prefix) value of the manifest, which
+  lets who installs the release rename all its packages at once. If it is `PREFIX` but a subpackage
+  isn't prefixed by its parent, TRM shows a warning and publishes without the value.
+
+See [TRM and abapGit](../guide/trm-and-abapgit.md#how-trm-integrates-with-abapgit).
+
 ## License files
 
 A release can ship the text of its license in a `LICENSE` file, and attribution notices or third-party

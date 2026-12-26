@@ -83,6 +83,11 @@ Below are the properties defined in `manifest.json`:
     - `owner`: Namespace owner.
     - `language`: Texts language.
 
+### `prefix`
+- **Description**: Whether the ABAP packages follow the abapGit **PREFIX** folder logic: the name of every subpackage starts with the name of its parent package (`ZACME_TOOLS` → `ZACME_TOOLS_UI`).
+- **Values**: `true` when the folder logic in `.abapgit.xml` is `PREFIX`, `false` when it is another one (`FULL`, `MIXED`). The property is missing when the package isn't linked to an abapGit repository, or when its ABAP packages don't follow the declared prefix.
+- **Usage**: Set by TRM during publishing, it can't be supplied. When it is `true`, `trm install` can [rename the whole hierarchy from the root package](install.md#prefix-packages).
+
 ---
 
 ## Manifest in Transport Requests

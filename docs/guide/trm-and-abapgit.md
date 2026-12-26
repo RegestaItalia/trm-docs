@@ -42,6 +42,36 @@ Versioned .trm artifact ──► registry
 
 Use abapGit where its fast Git-based development loop is valuable. Once a version is ready for controlled delivery, use TRM to publish a release with its transports, manifest, prerequisites, and dependency contract.
 
+## How TRM integrates with abapGit
+
+abapGit is optional for TRM. When its developer version (the one installed as ABAP classes, not the standalone report) is
+on the system you publish from and the ABAP package is linked to a repository, `trm publish` reads
+the repository settings in `.abapgit.xml`:
+
+| `.abapgit.xml` | Effect on the TRM release |
+| --- | --- |
+| `IGNORE` | Matching objects are excluded from the release |
+| `FOLDER_LOGIC` | Recorded in the manifest as [`prefix`](../commons/manifest.md#prefix): `true` for `PREFIX`, `false` for `FULL` and `MIXED` |
+
+### Prefix folder logic
+
+With the `PREFIX` folder logic, abapGit derives the subpackage names from the package you pull the
+repository into. TRM brings the same behavior to installs: for a release with `prefix` set to `true`,
+`trm install` can ask only for the root package and name the others after it.
+
+```text
+Published               Installed with root ZCUST_TOOLS
+ZACME_TOOLS             ZCUST_TOOLS
+├─ ZACME_TOOLS_UI       ├─ ZCUST_TOOLS_UI
+└─ ZACME_TOOLS_API      └─ ZCUST_TOOLS_API
+```
+
+TRM checks that the packages really follow the prefix both when publishing and when installing. If
+they don't, it shows a warning and continues without the prefix logic. See
+[Prefix packages](../commons/install.md#prefix-packages).
+
+The serialized source is never part of the artifact: a release only carries transports.
+
 ## Why release artifacts matter
 
 An abapGit pull reconstructs objects from serialized source in the receiving system. That is useful during development, but the result is built and activated in the state of that target system.

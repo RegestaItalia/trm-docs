@@ -99,6 +99,31 @@ prompts. Mappings you pass on an update are merged with the remembered ones. Dep
 inherit `--keep-original` or `--package-replacements`: each one asks for its own names, or uses the
 original or remembered ones without prompts.
 
+### Prefix packages
+
+When the [manifest](manifest.md#prefix) of a release has `prefix` set to `true`, the name of every
+subpackage starts with the name of its parent, as in the abapGit PREFIX folder logic. TRM then asks
+whether to install following the prefix logic. If you answer yes, it asks only for the root package:
+the others take its name, plus the rest of their original one.
+
+| Original package | Installed package |
+| --- | --- |
+| `ZACME_TOOLS` | `ZCUST_TOOLS` (your answer) |
+| `ZACME_TOOLS_UI` | `ZCUST_TOOLS_UI` |
+| `ZACME_TOOLS_UI_POPUPS` | `ZCUST_TOOLS_UI_POPUPS` |
+
+If you answer no, TRM asks for each package as usual. The proposed answer is yes, except:
+
+- when you pass `--package-replacements`;
+- on an update, when the installed packages don't follow the prefix, so that they aren't moved.
+
+Without prompts TRM uses the proposed answer: `--package-replacements` is applied as you wrote it,
+and packages you don't list aren't renamed after the root. On an update of an installation that
+follows the prefix, the packages new in the release are created under the installed prefix.
+
+TRM checks the ABAP packages of the release again before asking: if they don't follow the prefix, it
+shows a warning and asks for each package. Every resulting name must fit in 30 characters.
+
 Some rules apply:
 
 - If one package is temporary (`$` prefix), all of them must be. Temporary packages aren't
@@ -193,7 +218,7 @@ Pass `--no-prompts` to install from a script or a pipeline. TRM then makes these
 | Downgrading a dependency | Stops, unless `--allow-downgrade` |
 | Existing objects | Stops, unless `--no-obj-check` |
 | Objects of the installed release moved to other ABAP packages | Stops, unless `--no-obj-check` |
-| ABAP package names | Kept as published, or as remembered from the previous install, unless `--package-replacements` |
+| ABAP package names | Kept as published, or as remembered from the previous install, unless `--package-replacements`. See also [Prefix packages](#prefix-packages) |
 | Transport layer, when several route to the target | System default if routed, otherwise stops (`-T, --transport-layer`) |
 | Landscape transport target | Required when the system has more than one target (`--landscape-tr-target`) |
 | Local changes on a reinstall of the same version | Stops |
