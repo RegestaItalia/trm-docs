@@ -180,6 +180,9 @@ Everything else is optional:
 | Ship the license text and the notices | `--license-file <path>`, `--notice-file <path>` |
 | Set the readme and changelog | `--readme`, `--changelog` |
 
+The [manifest review](#reviewing-the-manifest) is skipped, so `preferTemporary` can't be set or removed
+here: it keeps the value of the previous release.
+
 Options that take JSON or Markdown also accept a file path. Invalid JSON stops the command with an
 error. `--license-file` and `--notice-file` accept only the path of a text file.
 

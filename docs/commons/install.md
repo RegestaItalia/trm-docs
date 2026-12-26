@@ -130,6 +130,10 @@ Some rules apply:
   transported, so no landscape transport is created.
 - A package can't be installed inside the ABAP packages of another installed TRM package, nor
   contain the root package of one.
+- A package that already exists must be empty: no objects, and no subpackages other than the ones of
+  the release. Otherwise the install stops, because an uninstall would delete that content too.
+  `--no-obj-check` turns this into a warning. On an update, the packages already installed are fine.
+- `$TMP` can't be used, not even with `--no-obj-check`.
 - New transportable packages need a transport layer that routes to the landscape transport target.
   If only one layer routes there, TRM uses it; if several do, TRM asks, proposing the system default
   first (without prompts, it uses the system default if it is routed, otherwise it stops). Use
@@ -152,7 +156,7 @@ Without prompts the temporary names are used, so no landscape transport is creat
 transportable packages instead, pass `--keep-original` or `--package-replacements`.
 
 An update never moves the installed packages. The original names are proposed if two packages would
-get the same temporary name.
+get the same temporary name, or if one would become `$TMP`.
 
 ## Existing objects
 
@@ -164,7 +168,8 @@ Before importing, TRM looks for objects of the release that already exist on the
 - **Objects of the installed release that someone moved** to another ABAP package: TRM asks before
   overwriting them and moving them back.
 
-`--no-obj-check` skips this check. Use it only when you know the existing objects can be
+`--no-obj-check` skips this check, and the one on
+[ABAP packages that already exist](#choosing-the-abap-packages). Use it only when you know the existing objects can be
 overwritten.
 
 ## Local changes
@@ -229,6 +234,7 @@ Pass `--no-prompts` to install from a script or a pipeline. TRM then makes these
 | Missing reserved namespace | Imported only with `--namespace`; otherwise the install stops when ABAP packages must be created in it |
 | Downgrading a dependency | Stops, unless `--allow-downgrade` |
 | Existing objects | Stops, unless `--no-obj-check` |
+| Existing ABAP packages that aren't empty | Stops, unless `--no-obj-check` |
 | Objects of the installed release moved to other ABAP packages | Stops, unless `--no-obj-check` |
 | ABAP package names | Kept as published, or as remembered from the previous install, unless `--package-replacements`. Temporary on the first install if the release [prefers it](#packages-that-prefer-to-be-temporary). See also [Prefix packages](#prefix-packages) |
 | Transport layer, when several route to the target | System default if routed, otherwise stops (`-T, --transport-layer`) |
