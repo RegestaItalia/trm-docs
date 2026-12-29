@@ -83,10 +83,20 @@ Below are the properties defined in `manifest.json`:
     - `owner`: Namespace owner.
     - `language`: Texts language.
 
+### `prefix`
+- **Description**: Whether the ABAP packages follow the abapGit **PREFIX** folder logic: the name of every subpackage starts with the name of its parent package (`ZACME_TOOLS` → `ZACME_TOOLS_UI`).
+- **Values**: `true` when the folder logic in `.abapgit.xml` is `PREFIX`, `false` when it is another one (`FULL`, `MIXED`). The property is missing when the package isn't linked to an abapGit repository, or when its ABAP packages don't follow the declared prefix.
+- **Usage**: Set by TRM during publishing, it can't be edited. When it is `true`, `trm install` can [rename the whole hierarchy from the root package](install.md#prefix-packages).
+
+### `preferTemporary`
+- **Description**: Whether the package is better installed in temporary (`$`) ABAP packages, for example a developer tool that isn't meant to be transported.
+- **Values**: `true` or `false`. A missing property is the same as `false`.
+- **Usage**: TRM doesn't ask for it: add it when you [review the manifest](publish.md#reviewing-the-manifest) during publishing. When it is `true`, `trm install` [proposes temporary packages](install.md#packages-that-prefer-to-be-temporary).
+
 ---
 
 ## Manifest in Transport Requests
 
 TRM embeds the `manifest.json` content inside transport request documentation (viewable in transaction `SE01`).
 
-For SAP transport documentation, the JSON is transformed into an **XML** format, making it visible directly within the transport logs after package installation.
+For SAP transport documentation, the JSON is transformed into an **XML** format, making it visible directly within the transport logs after package installation. Technical properties, such as `distFolder`, `prefix` and `preferTemporary`, are only in `manifest.json`.

@@ -114,6 +114,10 @@ installation. This complements abapGit's ability to import under different names
 when PREFIX mode is used, and supports customer naming conventions and transport
 layer requirements without rebuilding the release for every target.
 
+If the package was published from an abapGit repository with PREFIX folder logic, you only
+need to choose the root package: TRM names the subpackages after it. See
+[Prefix packages](commons/install.md#prefix-packages).
+
 Existing target objects are protected by installation checks, and TRM asks for
 confirmation before overwriting a modified package in interactive workflows.
 

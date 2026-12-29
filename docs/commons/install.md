@@ -99,12 +99,53 @@ prompts. Mappings you pass on an update are merged with the remembered ones. Dep
 inherit `--keep-original` or `--package-replacements`: each one asks for its own names, or uses the
 original or remembered ones without prompts.
 
+### Prefix packages
+
+When the [manifest](manifest.md#prefix) of a release has `prefix` set to `true`, the name of every
+subpackage starts with the name of its parent, as in the abapGit PREFIX folder logic. TRM then asks
+whether to install following the prefix logic. If you answer yes, it asks only for the root package:
+the others take its name, plus the rest of their original one.
+
+| Original package | Installed package |
+| --- | --- |
+| `ZACME_TOOLS` | `ZCUST_TOOLS` (your answer) |
+| `ZACME_TOOLS_UI` | `ZCUST_TOOLS_UI` |
+| `ZACME_TOOLS_UI_POPUPS` | `ZCUST_TOOLS_UI_POPUPS` |
+
+If you answer no, TRM asks for each package as usual. The proposed answer is yes, except:
+
+- when you pass `--package-replacements`;
+- on an update, when the installed packages don't follow the prefix, so that they aren't moved.
+
+Pass `--follow-prefix` or `--no-follow-prefix` to answer from the command line. With
+`--follow-prefix` you only need to map the root package:
+
+```bash
+trm install <package name> --no-prompts --follow-prefix \
+  --package-replacements '[{"originalDevclass":"ZACME_TOOLS","installDevclass":"ZCUST_TOOLS"}]'
+```
+
+If you map other packages too, the prefix wins and TRM shows a warning. `--keep-original` ignores
+both options, and dependencies don't inherit them.
+
+Without prompts and without these options TRM uses the proposed answer: `--package-replacements` is
+applied as you wrote it, and packages you don't list aren't renamed after the root. On an update of
+an installation that follows the prefix, the packages new in the release are created under the
+installed prefix.
+
+TRM checks the ABAP packages of the release again before asking: if they don't follow the prefix, it
+shows a warning and asks for each package. Every resulting name must fit in 30 characters.
+
 Some rules apply:
 
 - If one package is temporary (`$` prefix), all of them must be. Temporary packages aren't
   transported, so no landscape transport is created.
 - A package can't be installed inside the ABAP packages of another installed TRM package, nor
   contain the root package of one.
+- A package that already exists must be empty: no objects, and no subpackages other than the ones of
+  the release. Otherwise the install stops, because an uninstall would delete that content too.
+  `--no-obj-check` turns this into a warning. On an update, the packages already installed are fine.
+- `$TMP` can't be used, not even with `--no-obj-check`.
 - New transportable packages need a transport layer that routes to the landscape transport target.
   If only one layer routes there, TRM uses it; if several do, TRM asks, proposing the system default
   first (without prompts, it uses the system default if it is routed, otherwise it stops). Use
@@ -117,6 +158,18 @@ Some rules apply:
   otherwise continues with a warning. If you rename the packages into another namespace that
   doesn't exist, add it in `SE03` first.
 
+### Packages that prefer to be temporary
+
+When the [manifest](manifest.md#prefertemporary) of a release has `preferTemporary` set to `true`,
+TRM proposes temporary names on the first install: `ZACME_TOOLS` becomes `$ACME_TOOLS`, and
+`/ACME/TOOLS` becomes `$TOOLS`. You can still type other names.
+
+Without prompts the temporary names are used, so no landscape transport is created. To install in
+transportable packages instead, pass `--keep-original` or `--package-replacements`.
+
+An update never moves the installed packages. The original names are proposed if two packages would
+get the same temporary name, or if one would become `$TMP`.
+
 ## Existing objects
 
 Before importing, TRM looks for objects of the release that already exist on the system:
@@ -127,7 +180,8 @@ Before importing, TRM looks for objects of the release that already exist on the
 - **Objects of the installed release that someone moved** to another ABAP package: TRM asks before
   overwriting them and moving them back.
 
-`--no-obj-check` skips this check. Use it only when you know the existing objects can be
+`--no-obj-check` skips this check, and the one on
+[ABAP packages that already exist](#choosing-the-abap-packages). Use it only when you know the existing objects can be
 overwritten.
 
 ## Local changes
@@ -192,8 +246,9 @@ Pass `--no-prompts` to install from a script or a pipeline. TRM then makes these
 | Missing reserved namespace | Imported only with `--namespace`; otherwise the install stops when ABAP packages must be created in it |
 | Downgrading a dependency | Stops, unless `--allow-downgrade` |
 | Existing objects | Stops, unless `--no-obj-check` |
+| Existing ABAP packages that aren't empty | Stops, unless `--no-obj-check` |
 | Objects of the installed release moved to other ABAP packages | Stops, unless `--no-obj-check` |
-| ABAP package names | Kept as published, or as remembered from the previous install, unless `--package-replacements` |
+| ABAP package names | Kept as published, or as remembered from the previous install, unless `--package-replacements`. Temporary on the first install if the release [prefers it](#packages-that-prefer-to-be-temporary). `--follow-prefix` names the subpackages after the root, see [Prefix packages](#prefix-packages) |
 | Transport layer, when several route to the target | System default if routed, otherwise stops (`-T, --transport-layer`) |
 | Landscape transport target | Required when the system has more than one target (`--landscape-tr-target`) |
 | Local changes on a reinstall of the same version | Stops |

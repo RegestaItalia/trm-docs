@@ -47,8 +47,26 @@ When you run `trm publish` interactively, TRM guides you through the release:
 | Dependencies | Other TRM packages your objects use. TRM finds most of them automatically, see [Dependencies](dependencies.md). |
 | Customizing transports | Customizing requests to ship with the release. See [Customizing guidelines](customizing_guidelines.md). |
 | Manifest values | Description, authors, license, website, Git repository, [engines](engines.md), [post activities](post_activities.md), and more. See [Manifest](manifest.md). |
+| Manifest review | Whether to review or edit the whole manifest before it is generated. See [Reviewing the manifest](#reviewing-the-manifest). |
 | License files | The `LICENSE` and `NOTICE` texts to ship in the artifact. Asked only when the package has a license. See [License files](#license-files). |
 | Readme and changelog | Markdown text shown on the registry page of the release. |
+
+## Reviewing the manifest
+
+Before generating the manifest, TRM asks whether you want to review or edit it (the default answer
+is no). If you answer yes, it opens in an editor as JSON, with every value collected so far.
+
+This is the only way to set the properties TRM doesn't ask for, such as
+[`preferTemporary`](manifest.md#prefertemporary):
+
+```json
+"preferTemporary": true
+```
+
+- `name`, `version`, `registry`, `private`, `namespace`, `distFolder` and `prefix` can be reviewed but
+  not edited: TRM keeps their value and shows a warning.
+- Properties that don't exist, and most invalid values, are silently removed.
+- An invalid dependency range, engine, SAP entry or post activity must be corrected before you can continue.
 
 ## What TRM reuses from the previous release
 
@@ -59,7 +77,7 @@ The previous release is the one **installed on the system** you publish from, pr
 uses the release tagged `latest` instead when the package isn't installed from that registry, or, with a
 warning, when the installed version isn't available on the registry.
 
-- Description, license, website, Git repository and engines are copied; values you pass replace
+- Description, license, website, Git repository, engines and `preferTemporary` are copied; values you pass replace
   them. Authors and keywords you pass are added to the copied ones.
 - Post activities are copied too. If you pass post activities, they replace the whole list of the
   previous release: pass every post activity the new release needs. The same class can appear more
@@ -70,6 +88,18 @@ warning, when the installed version isn't available on the registry.
 
 Dependencies and SAP entries aren't copied: they are detected again on every publish. The readme
 and the changelog are written anew.
+
+## What TRM reads from abapGit
+
+If abapGit is installed on the system you publish from and the ABAP package is linked to a
+repository, TRM reads its `.abapgit.xml`:
+
+- **Ignored files:** objects matching the `ignore` list are left out of the release.
+- **Folder logic:** it is recorded in the [`prefix`](manifest.md#prefix) value of the manifest, which
+  lets who installs the release rename all its packages at once. If it is `PREFIX` but a subpackage
+  isn't prefixed by its parent, TRM shows a warning and publishes without the value.
+
+See [TRM and abapGit](../guide/trm-and-abapgit.md#how-trm-integrates-with-abapgit).
 
 ## License files
 
@@ -149,6 +179,9 @@ Everything else is optional:
 | Set manifest values | `--description`, `--authors`, `--keywords`, `--license`, `--website`, `--git`, `--backwards-compatible`, `--dependencies`, `--sap-entries`, `--engines`, `--post-activities` |
 | Ship the license text and the notices | `--license-file <path>`, `--notice-file <path>` |
 | Set the readme and changelog | `--readme`, `--changelog` |
+
+The [manifest review](#reviewing-the-manifest) is skipped, so `preferTemporary` can't be set or removed
+here: it keeps the value of the previous release.
 
 Options that take JSON or Markdown also accept a file path. Invalid JSON stops the command with an
 error. `--license-file` and `--notice-file` accept only the path of a text file.
