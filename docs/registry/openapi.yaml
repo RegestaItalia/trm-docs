@@ -15,7 +15,7 @@ info:
 
     Optional operations: the navigation operations (`/search`,
     `/package/info/{package}`, `/package/readme/{package}`,
-    `/package/manifest/{package}`, `/package/namespace/{package}`) let clients
+    `/package/license/{package}`, `/package/manifest/{package}`, `/package/namespace/{package}`) let clients
     browse a registry. Registries are not required to implement them; a
     registry that does not support one answers `501` (a `404` or `405` without
     an `Error` body is also treated as unsupported). Clients must degrade
@@ -215,6 +215,27 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
         '501': { $ref: '#/components/responses/Error' }
         default: { $ref: '#/components/responses/Error' }
+  /package/license/{package}:
+    parameters:
+      - $ref: '#/components/parameters/Package'
+      - $ref: '#/components/parameters/Version'
+    get:
+      operationId: getPackageLicense
+      summary: Get package release license texts
+      description: Optional. Each text is `null` when the release has none. The license identifier is in the package info and manifest.
+      security: [{}, { basicAuth: [] }, { bearerAuth: [] }]
+      responses:
+        '200':
+          description: Get package release license texts
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/License' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '501': { $ref: '#/components/responses/Error' }
+        default: { $ref: '#/components/responses/Error' }
   /package/manifest/{package}:
     parameters:
       - $ref: '#/components/parameters/Package'
@@ -277,8 +298,11 @@ paths:
     get:
       operationId: downloadTransport
       summary: Package transport download
-      description: Downloads the canonical transports.
-      security: [{ basicAuth: [] }, { bearerAuth: [] }]
+      description: |
+        Downloads a package transport, renamed to `target` when supplied. Anonymous
+        callers can download, and rename, the transports of public packages; a
+        private transport the caller cannot read answers `404`.
+      security: [{}, { basicAuth: [] }, { bearerAuth: [] }]
       responses:
         '200':
           description: The transport is ready to download
@@ -844,7 +868,7 @@ components:
           type: string
           format: binary
           contentMediaType: application/octet-stream
-          description: Package artifact.
+          description: Package artifact. Besides its transports and metadata files, it can contain the optional UTF-8 text files `LICENSE` and `NOTICE` at its root, which the registry must preserve.
         readme:
           type: string
           format: binary
@@ -1093,6 +1117,8 @@ components:
               name: { type: string }
               version: { type: string, description: Version range. }
         has_namespace: { type: boolean }
+        has_license_text: { type: boolean, description: Whether the license operation returns a `license_text`. Omitted when the operation is not supported. }
+        has_notice_text: { type: boolean, description: Whether the license operation returns a `notice_text`. Omitted when the operation is not supported. }
     Readme:
       type: object
       required: [name, version, readme]
@@ -1100,6 +1126,14 @@ components:
         name: { type: string }
         version: { type: string }
         readme: { type: [string, 'null'], description: Markdown source. }
+    License:
+      type: object
+      required: [name, version, license_text, notice_text]
+      properties:
+        name: { type: string }
+        version: { type: string }
+        license_text: { type: [string, 'null'], description: Plain text of the artifact `LICENSE` file. }
+        notice_text: { type: [string, 'null'], description: Plain text of the artifact `NOTICE` file. }
     PackageManifest:
       type: object
       required: [name, version, manifest]

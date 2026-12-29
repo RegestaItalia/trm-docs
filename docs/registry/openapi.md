@@ -19,7 +19,7 @@ subsequent operations.
 
 Optional operations: the navigation operations (`/search`,
 `/package/info/{package}`, `/package/readme/{package}`,
-`/package/manifest/{package}`, `/package/namespace/{package}`) let clients
+`/package/license/{package}`, `/package/manifest/{package}`, `/package/namespace/{package}`) let clients
 browse a registry. Registries are not required to implement them; a
 registry that does not support one answers `501` (a `404` or `405` without
 an `Error` body is also treated as unsupported). Clients must degrade
@@ -277,6 +277,38 @@ Optional. `readme` is `null` when the release has no README.
 | basicAuth |  |
 | bearerAuth |  |
 
+### [GET] /package/license/{package}
+**Get package release license texts**
+
+Optional. Each text is `null` when the release has none. The license identifier is in the package info and manifest.
+
+#### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ------ |
+| package | path | A package identifier appended exactly as supplied by RegistryV2. It may contain path separators; do not percent-encode `/` within the identifier. | Yes | string |
+| version | query | Release version or distribution tag. Defaults to `latest`. | No | string, <br>**Default:** latest |
+
+#### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | Get package release license texts | **application/json**: [License](#license-schema)<br> |
+| 400 | Request failed | **application/json**: [Error](#error-schema)<br> |
+| 401 | Request failed | **application/json**: [Error](#error-schema)<br> |
+| 403 | Request failed | **application/json**: [Error](#error-schema)<br> |
+| 404 | Request failed | **application/json**: [Error](#error-schema)<br> |
+| 501 | Request failed | **application/json**: [Error](#error-schema)<br> |
+| default | Request failed | **application/json**: [Error](#error-schema)<br> |
+
+##### Security
+
+| Security Schema | Scopes |
+| --------------- | ------ |
+| None (anonymous) |  |
+| basicAuth |  |
+| bearerAuth |  |
+
 ### [GET] /package/manifest/{package}
 **Get package release manifest**
 
@@ -344,7 +376,9 @@ Optional. `404` when the release ships no namespace.
 ### [GET] /transport/{trkorr}
 **Package transport download**
 
-Downloads the canonical transports.
+Downloads a package transport, renamed to `target` when supplied. Anonymous
+callers can download, and rename, the transports of public packages; a
+private transport the caller cannot read answers `404`.
 
 #### Parameters
 
@@ -374,6 +408,7 @@ Downloads the canonical transports.
 
 | Security Schema | Scopes |
 | --------------- | ------ |
+| None (anonymous) |  |
 | basicAuth |  |
 | bearerAuth |  |
 
@@ -789,7 +824,7 @@ What the deletion transport deletes: object entries (CTS comments, language entr
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| artifact | binary | Package artifact. | Yes |
+| artifact | binary | Package artifact. Besides its transports and metadata files, it can contain the optional UTF-8 text files `LICENSE` and `NOTICE` at its root, which the registry must preserve. | Yes |
 | readme | binary | Optional Markdown or plain-text README. | No |
 | changelog | binary | Optional Markdown or plain-text changelog for this release. | No |
 | retainedCustomizing | string | JSON-encoded array of up to 100 unique CUST TRKORRs to retain by reference. Each must be a customizing transport of the release the package's `latest` distribution tag points to, which may differ from the semver predecessor (for example when publishing a prerelease after another prerelease, or a backport). | No |
@@ -904,6 +939,8 @@ unknown properties and check `format` and `version`.
 | dist_tags | object |  | Yes |
 | dependencies | [ { **"name"**: string, **"version"**: string } ] |  | Yes |
 | has_namespace | boolean |  | Yes |
+| has_license_text | boolean | Whether the license operation returns a `license_text`. Omitted when the operation is not supported. | No |
+| has_notice_text | boolean | Whether the license operation returns a `notice_text`. Omitted when the operation is not supported. | No |
 
 #### Readme Schema
 
@@ -912,6 +949,15 @@ unknown properties and check `format` and `version`.
 | name | string |  | Yes |
 | version | string |  | Yes |
 | readme | string, null | Markdown source. | Yes |
+
+#### License Schema
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| name | string |  | Yes |
+| version | string |  | Yes |
+| license_text | string, null | Plain text of the artifact `LICENSE` file. | Yes |
+| notice_text | string, null | Plain text of the artifact `NOTICE` file. | Yes |
 
 #### PackageManifest Schema
 
