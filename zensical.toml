@@ -22,6 +22,7 @@ nav = [
   { "Getting Started" = [
     { "1. SAP DEV System Setup" = "server/setup.md" },
     { "2. TRM Client Setup" = "client/setup.md" },
+    { "TRM GUI" = "client/gui.md" },
   ] },
   { "Using TRM" = [
     { "Publish a package" = "commons/publish.md" },

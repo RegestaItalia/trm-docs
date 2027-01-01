@@ -59,7 +59,7 @@ With TRM, you can:
 ## Modern approach for ABAP
 
 - Publish ABAP packages from a **central development system**
-- Deliver packages to target systems (outside the original landscape, such as a customer's development system) using a single CLI command or pipeline
+- Deliver packages to target systems (outside the original landscape, such as a customer's development system) in a few clicks with TRM GUI, with a single CLI command, or from a pipeline
 - Full support for **workbench objects**, **customizing**, and **translations**
 
 ## Structured Manifest
@@ -112,7 +112,7 @@ TRM packages and deploys through CTS, the mechanism SAP built specifically for m
 </p>
 
 - [**Server**](https://github.com/RegestaItalia/trm-server): Collection of APIs installed on source and destination systems
-- [**Client**](https://github.com/RegestaItalia/trm-client): Command-line interface that talks with SAP instances
+- **Client**: Runs on your computer and talks with SAP instances and registries. Use [TRM GUI](client/gui.md), the desktop app, or [trm-client](https://github.com/RegestaItalia/trm-client), the command-line interface
 - [**Registry**](https://trmregistry.com/): Cloud registry where package releases are safely stored for end users to install
 
 ---
@@ -120,7 +120,7 @@ TRM packages and deploys through CTS, the mechanism SAP built specifically for m
 # Where to start
 
 1. [Set up the system](server/setup.md): install trm-server on the SAP systems you publish from and install into.
-2. [Set up the client](client/setup.md): install the `trm` command line on your computer.
+2. [Set up a client](client/setup.md): install [TRM GUI](client/gui.md), the desktop app, or the `trm` command line on your computer.
 3. [Publish a package](commons/publish.md): turn an ABAP package into a versioned release.
 4. [Install it](commons/install.md) on another system, and update it when a new release comes out.
 

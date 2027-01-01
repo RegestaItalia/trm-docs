@@ -13,6 +13,8 @@ through the rest of your landscape.
 trm uninstall <package name>
 ```
 
+In [TRM GUI](../client/gui.md), use **Uninstall package**: it asks the same questions.
+
 ## Before you start
 
 - The package must be installed on the connected system: `trm list` shows the installed packages.

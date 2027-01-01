@@ -1,13 +1,18 @@
 ---
-title: Install and configure the TRM CLI
-description: Install the TRM command-line client and configure connections to SAP systems for ABAP package publishing, installation, and maintenance.
+title: Set up a TRM client
+description: Choose between TRM GUI and the TRM command-line client, and configure connections to SAP systems for ABAP package publishing, installation, and maintenance.
 ---
 
 # Client setup
 
-**trm-client** is the client component of TRM.
+A **TRM client** runs on your computer and acts as the bridge between you, the registry and **TRM server**. There are two:
 
-It acts as the CLI bridge between the **user** and **TRM server**.
+- [**TRM GUI**](gui.md): the desktop app for Windows and macOS. Recommended for interactive use.
+- **trm-client**: the command-line client (CLI), for Windows, macOS and Linux. Recommended for automation, such as [CI/CD pipelines](../commons/github_actions.md).
+
+TRM GUI is built on trm-client, so both run the same commands and ask the same questions.
+
+To use TRM GUI, [install it from its page](gui.md#install). To use the command line, install trm-client as described below. The connection types on this page apply to both.
 
 <!-- START OF SETUP.MD -->
 ## Install via npm

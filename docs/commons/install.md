@@ -19,6 +19,9 @@ trm install <package name> [version]
 | `trm import <file>` | Install from a local `.trm` file, for example in an [offline environment](../faq.md#can-trm-work-in-an-offline-or-restricted-customer-environment). |
 | `trm clean-install <package> [version]` | Install using a [lockfile](lockfile.md) (`-L, --lock-file`, default `trm-lock.json`), to reproduce the exact release of the package and of its dependencies. The version can be left out: it's taken from the lockfile. |
 
+In [TRM GUI](../client/gui.md), use **Install package**, **Import package file** and **Clean install**, or select an
+installed package in the **Dashboard** to update it. They ask the same questions.
+
 trm-server must be installed on the target system, see [Server setup](../server/setup.md).
 
 ## What happens during an install

@@ -54,7 +54,7 @@ With TRM, you can:
 ## Modern approach for ABAP
 
 - Publish ABAP packages from a **central development system**
-- Deliver packages to target systems (outside the original landscape, such as a customer's development system) using a single CLI command or pipeline
+- Deliver packages to target systems (outside the original landscape, such as a customer's development system) in a few clicks with TRM GUI, with a single CLI command, or from a pipeline
 - Full support for **workbench objects**, **customizing**, and **translations**
 
 ## Structured Manifest
@@ -90,7 +90,7 @@ Where TRM differs:
 - **No SAP gatekeeping**: an AAK add-on involves SAP at several steps: the AAK license itself, namespace reservation, registering the add-on/software component so SAP's upgrade and conversion tooling (Maintenance Planner, SUM) knows how to handle it, and optionally an SAP certification. A TRM release is available as soon as you publish it, with no review by SAP. Approval stays with the people involved: the publisher decides what to release, the consumer reviews and approves what is installed through their own change-management process (see [Is it safe to install a package from a registry?](https://docs.trmregistry.com/faq/#is-it-safe-to-install-a-package-from-a-registry))
 - **Lightweight build**: publish directly from your development system, with no dedicated assembly system or conflict resolution transports
 - **Registry-based distribution**: public or private registry, like npm
-- **Developer-oriented**: driven by a CLI and suited to CI/CD pipelines, rather than interactive Basis transactions
+- **Developer-oriented**: driven by a desktop app or a CLI, and suited to CI/CD pipelines, rather than interactive Basis transactions
 - **Broader scope**: commercial add-ons as well as internal tools, accelerators and reusable utilities that would never justify the AAK overhead
 
 ---
@@ -102,7 +102,7 @@ Where TRM differs:
 </p>
 
 - [**Server**](https://github.com/RegestaItalia/trm-server): Collection of APIs installed on source and destination systems
-- [**Client**](https://github.com/RegestaItalia/trm-client): Command-line interface that talks with SAP instances
+- **Client**: Runs on your computer and talks with SAP instances and registries. Use [TRM GUI](https://docs.trmregistry.com/client/gui/), the desktop app, or [trm-client](https://github.com/RegestaItalia/trm-client), the command-line interface
 - [**Registry**](https://trmregistry.com/): Cloud registry where package releases are safely stored for end users to install
 
 ---

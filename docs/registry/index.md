@@ -29,21 +29,11 @@ You can configure one or more **private registries** to use with TRM.
 
 ### How to Add a Private Registry
 
-You can add a private registry in two ways:
+You can add a private registry in three ways. TRM GUI and the CLI share the same registries.
 
-### Option 1: Manually via File
+### Option 1: Using TRM GUI
 
-1. Navigate to your system's `AppData` folder:
-   - Go to the `trm` directory (created after running any CLI command once).
-2. Open or create a file named `registry.ini`.
-3. Add your private registry in the following format:
-
-```ini
-[<registry name>]
-endpointUrl=<registry endpoint>
-```
-
-> You may also optionally include an `auth` property containing a JSON-formatted authentication payload if your registry requires credentials.
+In [TRM GUI](../client/gui.md), open **Registries** and select **Create**.
 
 ### Option 2: Using the CLI
 
@@ -54,6 +44,20 @@ trm registry add <registry name>
 ```
 
 TRM will prompt you for the registry endpoint and any optional authentication configuration.
+
+### Option 3: Manually via File
+
+1. Navigate to your system's `AppData` folder:
+   - Go to the `trm` directory (created after running any TRM client once).
+2. Open or create a file named `registry.ini`.
+3. Add your private registry in the following format:
+
+```ini
+[<registry name>]
+endpointUrl=<registry endpoint>
+```
+
+> You may also optionally include an `auth` property containing a JSON-formatted authentication payload if your registry requires credentials.
 
 ### Create Your Own Private Registry
 

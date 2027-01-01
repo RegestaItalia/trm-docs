@@ -42,6 +42,14 @@ TRM is useful for:
 - delivery teams automating repeatable ABAP deployments.
 - freelance ABAP developers distributing reusable tools or add-ons;
 
+### Do I need the command line?
+
+No. [TRM GUI](client/gui.md) is a desktop app for Windows and macOS that installs,
+updates, publishes, and uninstalls packages with guided prompts. It is built on the
+command-line client, so both run the same commands and ask the same questions.
+
+Use the [command-line client](client/setup.md) for CI/CD pipelines and on Linux.
+
 ### Is TRM an SAP product?
 
 No. TRM is not endorsed, sponsored, or affiliated with SAP. It is an independent,
@@ -268,8 +276,8 @@ and stage the complete dependency set when the target cannot reach a registry.
 
 These are separate questions:
 
-- The TRM client can connect through an SAP BTP destination when the appropriate
-  client plugin is installed, see [Connect through SAP BTP](client/btp_destination.md).
+- Both TRM clients, TRM GUI and the CLI, can connect through an SAP BTP destination when
+  the appropriate plugin is installed, see [Connect through SAP BTP](client/btp_destination.md).
 - That connectivity option does not mean TRM supports ABAP Cloud development or
   the cloud ABAP language and extensibility model. TRM currently targets
   CTS-based ABAP systems.
@@ -345,9 +353,9 @@ a package that other packages depend on, or one with local changes. See
 
 ### Where can I report a problem or request support?
 
-Start with [Incidents and support](incidents.md). Include the TRM client, core, and
-server versions; the connection type; the command or operation; relevant logs;
-and the smallest reproducible example you can share without exposing secrets or
+Start with [Incidents and support](incidents.md). Include the client you use
+(TRM GUI or the CLI) and its version; the core and server versions; the connection
+type; the command or operation; relevant logs; and the smallest reproducible example you can share without exposing secrets or
 customer data.
 
 ### Can I contribute to TRM?
