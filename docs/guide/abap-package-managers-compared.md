@@ -7,7 +7,7 @@ description: A sourced comparison of TRM, abapGit, raw CTS transports, and SAINT
 
 ABAP teams can choose among source-control clients, manifest conventions, package managers, transport files, and SAP add-on tooling. They overlap, but they are not interchangeable.
 
-This comparison focuses on the lifecycle of independently versioned ABAP software. It is based on public documentation available on 19 October 2026. A blank or limited capability is not a quality judgment: each tool has a different purpose.
+This comparison focuses on the lifecycle of independently versioned ABAP software. It is based on public documentation available on 19 October 2026; the desktop app row was added on 1 January 2027. A blank or limited capability is not a quality judgment: each tool has a different purpose.
 
 ## Capability matrix
 
@@ -22,6 +22,7 @@ This comparison focuses on the lifecycle of independently versioned ABAP softwar
 | CTS-based install/update | Yes | No | Yes, manually | Uses SAP add-on mechanisms |
 | Customizing and translation transports | Yes | Limited to serialized object support | Yes | Yes |
 | Transport-based uninstall | Yes | No dedicated deletion-transport lifecycle | Must be engineered manually | Only add-ons explicitly prepared as deletable |
+| Desktop app | Yes, [TRM GUI](../client/gui.md) for Windows and macOS | No, runs as an ABAP report in the SAP system | No, SAP transactions | No, SAP transactions `SAINT` and `SPAM` |
 | CLI and CI/CD workflow | Yes | abapGit offers APIs/background modes; integrations vary | External tooling required | Primarily SAP administration tooling |
 
 ## How to choose

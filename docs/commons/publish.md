@@ -25,6 +25,8 @@ doesn't reuse a previous release, and doesn't accept the options that only make 
 (`--increment`, `--pre-release`, `--tag`, `--public`/`--private`, `--readme`, `--no-keep-manifest`,
 `--drop-cust`).
 
+In [TRM GUI](../client/gui.md), use **Publish package** and **Export package**: they ask the same questions.
+
 ## Before you start
 
 - **trm-server** must be installed on the system you publish from. See [Server setup](../server/setup.md).
