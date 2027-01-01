@@ -75,3 +75,7 @@ trm dist-tag rm @trmsamples/doc-demo rc
 </div>
 
 > Reassigning the tag doesn’t change the version, which stays `1.0.3-rc.0`. Version ranges such as `^1.0.0` don’t match prereleases, so if other packages depend on yours, publish the final `1.0.3` instead. See [Release candidates and tags](../commons/publish.md#release-candidates-and-tags).
+
+All these releases went through a registry. But what if the target system can't reach one?
+
+➡️ Next: [Working with TRM offline](5_working_with_trm_offline.md)

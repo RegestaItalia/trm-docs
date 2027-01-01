@@ -89,3 +89,7 @@ I didn't pass a version: TRM took the version of `@trmsamples/doc-demo` from the
 
 This time TRM is ready to install version `1.0.0` of `@trmsamples/doc-utility`, even though `1.0.1` is available, because that version was used when the lockfile was generated.
 Behind the scenes, it also verifies that the integrity value from the registry matches the value in the lockfile, ensuring that the release is identical, for the dependency and for the package itself.
+
+So far, every version we published was final. Next, let's see how to share a version for testing before its official release.
+
+➡️ Next: [Dealing with release candidates](4_dealing_with_release_candidates.md)

@@ -107,3 +107,7 @@ Packing is handy for a one-off delivery, but a `local` package has some limits:
 - There is no `latest` version to update to: for every new release, you have to transfer and import a new file.
 
 If the package can be published, even as private, it's better to publish it and transfer the file downloaded from the registry.
+
+Until now, we ran every command by hand. Let's see how a pipeline can do it for us!
+
+➡️ Next: [ABAP GitHub Actions CI/CD](6_abap_github_actions_ci_cd.md)
